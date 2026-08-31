@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ============================================================
+  MERMAID IN A STARSHIP — landing page
+  ------------------------------------------------------------
+  BEFORE YOU DEPLOY: replace REPLACE-WITH-YOUR-DOMAIN with your
+  live URL. It appears in this <head>, in the JSON-LD block at
+  the bottom of <body>, and in robots.txt + sitemap.xml.
+
+  Use ONE canonical host. If the site lives on Netlify or a
+  custom domain, use that — not the github.io address.
+
+  Files this page needs beside it:
+    mermaid-hero.jpg, jessica-portrait.jpg,
+    robots.txt, sitemap.xml
+  ============================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The new book from writer Jessica Ann. Essays on eros, perception, power and belonging, and the particular loneliness of carrying a frequency that reads as static.">
+<meta name="author" content="Jessica Ann">
+<link rel="canonical" href="https://REPLACE-WITH-YOUR-DOMAIN/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<meta property="og:site_name" content="Mermaid in a Starship">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mermaid in a Starship — a new book by Jessica Ann">
+<meta property="og:description" content="Field Notes from Another Frequency. Essays on eros, perception, power and belonging. Coming soon.">
+<meta property="og:url" content="https://REPLACE-WITH-YOUR-DOMAIN/">
+<meta property="og:image" content="https://REPLACE-WITH-YOUR-DOMAIN/mermaid-hero.jpg">
+<meta property="og:image:width" content="1448">
+<meta property="og:image:height" content="1086">
+<meta property="og:image:alt" content="A mermaid at the viewport of a starship, looking out at a planet and the Milky Way.">
+<meta property="book:author" content="Jessica Ann">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mermaid in a Starship — a new book by Jessica Ann">
+<meta name="twitter:description" content="Field Notes from Another Frequency. Essays on eros, perception, power and belonging.">
+<meta name="twitter:image" content="https://REPLACE-WITH-YOUR-DOMAIN/mermaid-hero.jpg">
+<meta name="twitter:image:alt" content="A mermaid at the viewport of a starship.">
+<meta name="theme-color" content="#06070b">
+<link rel="preload" as="image" href="mermaid-hero.jpg" fetchpriority="high">
+<title>Mermaid in a Starship — a new book by Jessica Ann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Karla:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap">
+
+<style>
+:root{
+  --hero: url("mermaid-hero.jpg");
+
+  /* palette lifted from the image itself */
+  --void:#06070b;          /* deep space ground */
+  --hull:#0b0f16;          /* lifted panel */
+  --brine:#141017;         /* warm-shifted panel, nodding to #261F18 */
+  --pearl:#e9e5dd;         /* warm off-white text */
+  --muted:#8d95a0;         /* blue-grey secondary */
+  --gold:#e7b84a;          /* Art of Humanity gold — brand accent */
+  --gold-hi:#fbc42c;       /* brighter yellow, shared with Tech Story Studios */
+  --led:#7fd4c1;           /* iridescent tail — instrument LED only */
+  --hair:rgba(233,229,221,.14);
+
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --script:"Allura","Snell Roundhand","Apple Chancery",cursive;
+  --body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--void);
+  color:var(--pearl);
+  font-family:var(--body);
+  font-weight:300;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.svgdefs{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+a{color:var(--gold);}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.stage{position:absolute;inset:0;z-index:0;}
+.layer{
+  position:absolute;inset:-1.5%;
+  background-image:var(--hero);
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-position:34% 74%;
+}
+.layer.fill{filter:blur(48px) saturate(.7) brightness(.42);transform:scale(1.15);}
+.layer.base{}
+.layer.move{filter:url(#swellStrong);will-change:transform;}
+.layer.tail{
+  -webkit-mask-image:radial-gradient(ellipse 38% 34% at 25% 82%,#000 16%,transparent 74%);
+  mask-image:radial-gradient(ellipse 38% 34% at 25% 82%,#000 16%,transparent 74%);
+  transform-origin:56% 44%;
+  animation:swayTail 7.5s ease-in-out infinite alternate;
+}
+.layer.hairwave{
+  -webkit-mask-image:radial-gradient(ellipse 21% 30% at 40% 32%,#000 16%,transparent 76%);
+  mask-image:radial-gradient(ellipse 21% 30% at 40% 32%,#000 16%,transparent 76%);
+  transform-origin:44% 10%;
+  animation:swayHair 5.6s ease-in-out infinite alternate;
+}
+@keyframes swayTail{
+  0%  {transform:translate3d(-7px,4px,0) rotate(-0.65deg) skewX(0.7deg);}
+  100%{transform:translate3d(7px,-3px,0) rotate(0.6deg) skewX(-0.65deg);}
+}
+@keyframes swayHair{
+  0%  {transform:translate3d(-4px,-2px,0) rotate(-0.4deg) skewY(0.35deg);}
+  100%{transform:translate3d(5px,2px,0) rotate(0.38deg) skewY(-0.3deg);}
+}
+.tint{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(102deg,transparent 0%,transparent 40%,rgba(6,7,11,.66) 66%,rgba(6,7,11,.92) 100%),
+    linear-gradient(to bottom,rgba(6,7,11,.5) 0%,transparent 20%,transparent 66%,rgba(6,7,11,.7) 100%);
+}
+.glow{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;}
+.glow i{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(231,184,74,.5),transparent 68%);
+  animation:pulse 5.5s ease-in-out infinite;
+}
+.glow i:nth-child(1){width:120px;height:120px;left:6%;top:56%;animation-delay:-.6s;}
+.glow i:nth-child(2){width:90px;height:90px;left:60%;top:79%;animation-delay:-2.4s;}
+.glow i:nth-child(3){width:150px;height:150px;left:82%;top:86%;animation-delay:-3.9s;}
+@keyframes pulse{0%,100%{opacity:.28;}50%{opacity:.62;}}
+
+.bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.bubbles b{
+  position:absolute;display:block;border-radius:50%;
+  border:1px solid rgba(233,229,221,.32);
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),transparent 58%);
+  animation:rise linear infinite;
+}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(.85);opacity:0;}
+  12%{opacity:.75;}
+  88%{opacity:.5;}
+  100%{transform:translateY(-72svh) translateX(22px) scale(1.15);opacity:0;}
+}
+
+.hero-copy{position:relative;z-index:2;padding:0 clamp(24px,6vw,88px) clamp(28px,5vw,56px);
+  width:100%;max-width:min(600px,47%);margin-left:auto;}
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 22px;
+}
+h1{
+  font-family:var(--display);
+  font-optical-sizing:auto;
+  font-weight:300;
+  font-size:clamp(2.7rem,6.1vw,6.4rem);
+  line-height:.94;
+  letter-spacing:-.025em;
+  margin:0;
+  text-wrap:balance;
+}
+h1 em{font-style:italic;font-weight:300;color:var(--gold);}
+.deck{
+  font-family:var(--display);font-size:clamp(1rem,1.9vw,1.45rem);font-weight:300;
+  color:var(--pearl);opacity:.92;margin:26px 0 0;max-width:24ch;line-height:1.35;
+}
+.author{
+  font-family:var(--script);font-weight:400;
+  font-size:clamp(2.7rem,5vw,4.1rem);line-height:1.05;
+  color:var(--gold);margin:22px 0 0;
+}
+.author .by{
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:.32em;color:var(--pearl);opacity:.72;
+  margin-right:.3em;vertical-align:.42em;letter-spacing:.02em;
+}
+.byline{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--muted);margin:18px 0 0;
+}
+
+.readout{
+  position:relative;z-index:2;border-top:1px solid var(--hair);
+  display:flex;gap:8px 40px;flex-wrap:wrap;justify-content:space-between;
+  padding:18px clamp(24px,6vw,88px);
+  font-family:var(--mono);font-size:clamp(.78rem,1.05vw,1rem);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);background:rgba(6,7,11,.34);backdrop-filter:blur(3px);
+}
+.readout > span{white-space:nowrap;cursor:default;transition:color .3s ease,text-shadow .3s ease;}
+.readout .on{color:var(--led);transition:color .3s ease,text-shadow .3s ease;}
+.readout > span:hover{color:var(--gold-hi);text-shadow:0 0 20px rgba(251,196,44,.45);}
+.readout > span:hover .on{color:var(--gold-hi);text-shadow:0 0 13px rgba(251,196,44,.8);}
+
+/* ---------- prose ---------- */
+.field{padding:clamp(72px,12vw,148px) clamp(24px,6vw,88px);background:var(--void);}
+.column{max-width:62ch;margin:0 auto;}
+.column p{margin:0 0 1.5em;font-size:clamp(1.18rem,1.95vw,1.5rem);color:var(--pearl);opacity:.88;}
+.column p.lede{
+  font-family:var(--display);font-size:clamp(1.75rem,3.9vw,2.75rem);line-height:1.3;
+  opacity:1;margin-bottom:1.1em;
+}
+.column p.lede.opening{margin-bottom:.45em;}
+.column p.lede.arrival{margin-bottom:1.4em;}
+.column p.texture{font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.45;opacity:1;margin-bottom:1.5em;
+  color:var(--gold);}
+.column .static{color:var(--led);}
+.column p.close{color:var(--gold);opacity:1;}
+.column .you{color:var(--gold);}
+.column .wet{
+  display:inline-block;font-style:italic;
+  background:linear-gradient(100deg,#5fc7b2 0%,#bfe9df 16%,#ffffff 27%,#8fdcca 40%,#5fc7b2 56%,#e9e5dd 74%,#5fc7b2 100%);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  text-shadow:0 3px 10px rgba(127,212,193,.5),0 1px 2px rgba(127,212,193,.35);
+  filter:url(#wetRipple);
+  animation:sheen 7.5s ease-in-out infinite;
+}
+@keyframes sheen{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+
+.rule{height:1px;background:var(--hair);max-width:62ch;margin:0 auto;}
+
+/* ---------- bio ---------- */
+.bio{padding:clamp(56px,9vw,104px) clamp(24px,6vw,88px);background:var(--void);border-top:1px solid var(--hair);}
+.bio-inner{max-width:62ch;margin:0 auto;display:grid;grid-template-columns:132px 1fr;gap:34px;align-items:start;}
+.bio img{width:132px;height:146px;object-fit:cover;border-radius:2px;display:block;background:var(--brine);}
+.bio p{margin:0 0 1.1em;font-size:1.02rem;line-height:1.75;color:var(--pearl);opacity:.82;}
+.bio p:last-child{margin-bottom:0;}
+.bio .gap{color:var(--gold);opacity:1;}
+@media(max-width:640px){
+  .bio-inner{grid-template-columns:1fr;gap:22px;}
+  .bio img{width:118px;height:130px;}
+}
+
+/* ---------- join ---------- */
+.join{
+  padding:clamp(64px,10vw,120px) clamp(24px,6vw,88px);
+  background:linear-gradient(to bottom,var(--void),var(--brine));
+  text-align:center;
+}
+.join h2{
+  font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,4vw,2.9rem);
+  margin:0 0 18px;letter-spacing:-.015em;text-wrap:balance;
+}
+.join p{color:var(--muted);max-width:46ch;margin:0 auto 34px;font-size:1rem;}
+.join p.fineprint{font-size:.92rem;color:var(--gold);opacity:1;margin:22px auto 0;max-width:46ch;line-height:1.6;}
+.cta{
+  display:inline-block;padding:15px 38px;border-radius:2px;
+  background:var(--gold);color:#1a1206;text-decoration:none;
+  font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(231,184,74,.32);}
+button.cta{border:0;cursor:pointer;}
+.subscribe{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:0 auto;}
+.subscribe input{
+  flex:1 1 260px;min-width:0;padding:15px 18px;border-radius:2px;
+  background:rgba(233,229,221,.05);border:1px solid var(--hair);
+  color:var(--pearl);font-family:var(--body);font-size:1rem;font-weight:300;
+  transition:border-color .25s ease,background .25s ease;
+}
+.subscribe input::placeholder{color:var(--muted);}
+.subscribe input:focus{outline:none;border-color:var(--gold);background:rgba(233,229,221,.09);}
+
+footer{
+  background:var(--brine);border-top:1px solid var(--hair);
+  padding:40px clamp(24px,6vw,88px);
+  display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+footer a{text-decoration:none;color:var(--muted);}
+footer a:hover{color:var(--gold);}
+footer nav{display:flex;gap:26px;flex-wrap:wrap;}
+
+@media (prefers-reduced-motion:reduce){
+  .glow i,.bubbles b,.layer.move{animation:none;}
+  .readout > span,.readout .on{transition:none;}
+  .bubbles{display:none;}
+  .cta{transition:none;}
+  .subscribe input{transition:none;}
+  .column .wet{animation:none;filter:none;}
+}
+@media (min-aspect-ratio:1/1){
+  .layer.base,.layer.move{inset:0;background-size:contain;background-position:center;}
+  .layer.tail{
+    -webkit-mask-image:radial-gradient(ellipse 34% 31% at 27% 79%,#000 16%,transparent 74%);
+    mask-image:radial-gradient(ellipse 34% 31% at 27% 79%,#000 16%,transparent 74%);
+  }
+  .layer.hairwave{
+    -webkit-mask-image:radial-gradient(ellipse 19% 28% at 41% 33%,#000 16%,transparent 76%);
+    mask-image:radial-gradient(ellipse 19% 28% at 41% 33%,#000 16%,transparent 76%);
+  }
+}
+@media (max-width:900px){
+  .hero-copy{max-width:100%;margin-left:0;}
+}
+@media (max-width:640px){
+  .layer{background-position:40% 72%;}
+  .readout > span:nth-child(n+3){display:none;}
+}
+</style>
+</head>
+<body>
+
+
+<svg class="svgdefs" aria-hidden="true" focusable="false">
+  <filter id="swellSoft" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="4" result="n">
+      <animate attributeName="baseFrequency" dur="19s" repeatCount="indefinite"
+               values="0.006 0.011;0.0085 0.015;0.0055 0.0125;0.006 0.011"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" xChannelSelector="R" yChannelSelector="G" scale="4">
+      <animate attributeName="scale" dur="13s" repeatCount="indefinite" values="3;8;4;3"/>
+    </feDisplacementMap>
+  </filter>
+
+  <filter id="swellStrong" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.013" numOctaves="2" seed="11" result="n2">
+      <animate attributeName="baseFrequency" dur="15s" repeatCount="indefinite"
+               values="0.005 0.013;0.008 0.019;0.0045 0.015;0.005 0.013"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n2" xChannelSelector="R" yChannelSelector="G" scale="6">
+      <animate attributeName="scale" dur="9s" repeatCount="indefinite" values="5;12;7;5"/>
+    </feDisplacementMap>
+  </filter>
+
+  <filter id="wetRipple" x="-25%" y="-40%" width="150%" height="190%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.020 0.060" numOctaves="2" seed="3" result="wn">
+      <animate attributeName="baseFrequency" dur="6s" repeatCount="indefinite"
+               values="0.020 0.060;0.026 0.076;0.020 0.060"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="wn" xChannelSelector="R" yChannelSelector="G" scale="2.6">
+      <animate attributeName="scale" dur="4.5s" repeatCount="indefinite" values="2;3.4;2"/>
+    </feDisplacementMap>
+  </filter>
+</svg>
+
+<main>
+  <section class="hero">
+    <div class="stage">
+      <div class="layer fill"></div>
+      <div class="layer base"></div>
+      <div class="layer move tail"></div>
+      <div class="layer move hairwave"></div>
+      <div class="tint"></div>
+      <div class="glow"><i></i><i></i><i></i></div>
+      <div class="bubbles" id="bubbles"></div>
+    </div>
+    <p class="sr">A mermaid rests against the console of a starship, looking out a viewport at a planet and the Milky Way.</p>
+
+    <div class="hero-copy">
+      <p class="eyebrow">A new book</p>
+      <h1>Mermaid <em>in a</em> Starship</h1>
+      <p class="deck">Field Notes from<br>Another Frequency</p>
+      <p class="author"><span class="by">by</span>Jessica Ann</p>
+      <p class="byline">Coming soon</p>
+    </div>
+
+    <div class="readout">
+      <span><span class="on">●</span> Signal acquired</span>
+      <span>Depth — unmeasured</span>
+      <span>Default settings — bypassed</span>
+      <span><span class="on">●</span> Transmission — open</span>
+    </div>
+  </section>
+
+  <section class="field">
+    <div class="column">
+      <p class="lede opening">the deeper intelligence humming beneath the performance, beneath the pathology, beneath the prescribed ways of being.</p>
+      <p class="lede arrival">is <span class="you">you</span></p>
+      <p>essays on eros and the particular loneliness of carrying a frequency that reads as <span class="static">static</span> to everyone around you.</p>
+      <p>on perception and pattern, and life lived outside the default settings.</p>
+      <p class="texture">fragmentary. mysterious. deeply human.<br>as much about power and belonging as about mystical vision.</p>
+      <p class="close">subscribe to get field notes from someone still <span class="wet">wet</span></p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="bio">
+    <div class="bio-inner">
+      <img src="jessica-portrait.jpg" alt="Jessica Ann" width="132" height="146" loading="lazy">
+      <div>
+        <p>Jessica Ann is a poet, strategist, and mystic. she writes about resonance, consciousness, and the sensory experience of Being Human. for founders and seekers between identities, ideas, or worlds. she started in newsrooms in washington, dc: nbc, msnbc, siriusxm — learning narrative from an early age.</p>
+        <p>today she writes on her substack, <a href="https://frequencyfield.substack.com/">frequency field</a>, hosts <a href="https://artofhumanity.io/">the art of humanity</a>, and works with founders and world-class brands on their story. she lives in san diego two blocks from the ocean.</p>
+        <p class="gap">mermaid in a starship is her first book in ten years.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="join">
+    <h2>start reading now</h2>
+    <p><a href="https://frequencyfield.substack.com/">frequency field</a> is where the writing lives.<br>the book is coming soon.</p>
+    <form class="subscribe" method="get" action="https://frequencyfield.substack.com/subscribe">
+      <label class="sr" for="sub-email">Email address</label>
+      <input id="sub-email" type="email" name="email" placeholder="your email" autocomplete="email" required>
+      <button class="cta" type="submit">Send me the field notes</button>
+    </form>
+    <p class="fineprint">not on substack? just add your email to get notified about book updates.</p>
+  </section>
+
+  <footer>
+    <div>© Jessica Ann</div>
+    <nav>
+      <a href="https://frequencyfield.substack.com/">frequency field</a>
+      <a href="https://artofhumanity.io/">the art of humanity</a>
+      <a href="https://techstorystudios.com/">tech story studios</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var wrap = document.getElementById("bubbles");
+  if (wrap && !reduce) {
+    for (var i=0;i<11;i++){
+      var b=document.createElement("b");
+      var s=3+Math.random()*9;
+      b.style.width=s+"px"; b.style.height=s+"px";
+      b.style.left=(4+Math.random()*62)+"%";
+      b.style.top=(62+Math.random()*38)+"%";
+      b.style.animationDuration=(13+Math.random()*16)+"s";
+      b.style.animationDelay=(-Math.random()*22)+"s";
+      wrap.appendChild(b);
+    }
+  }
+
+  /* the water motion is native SVG animation, so it runs without this script.
+     all this does is stop it for anyone who asked for reduced motion. */
+  if (reduce) {
+    var svg = document.querySelector("svg.svgdefs");
+    if (svg && svg.pauseAnimations) svg.pauseAnimations();
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "https://REPLACE-WITH-YOUR-DOMAIN/#book",
+      "name": "Mermaid in a Starship",
+      "alternativeHeadline": "Field Notes from Another Frequency",
+      "author": { "@id": "https://REPLACE-WITH-YOUR-DOMAIN/#jessicaann" },
+      "inLanguage": "en",
+      "genre": ["Essays", "Literary Nonfiction", "Memoir"],
+      "about": [
+        "Essays", "Consciousness", "Embodiment", "Perception",
+        "Power and belonging", "Creativity", "Contemporary culture"
+      ],
+      "url": "https://REPLACE-WITH-YOUR-DOMAIN/",
+      "image": "https://REPLACE-WITH-YOUR-DOMAIN/mermaid-hero.jpg",
+      "abstract": "Essays on eros, perception, power and belonging, and the particular loneliness of carrying a frequency that reads as static to everyone around you."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://REPLACE-WITH-YOUR-DOMAIN/#jessicaann",
+      "name": "Jessica Ann",
+      "jobTitle": "Writer",
+      "description": "Poet, strategist and mystic. Writes about resonance, consciousness, and the sensory experience of being human.",
+      "url": "https://REPLACE-WITH-YOUR-DOMAIN/",
+      "image": "https://REPLACE-WITH-YOUR-DOMAIN/jessica-portrait.jpg",
+      "sameAs": [
+        "https://frequencyfield.substack.com/",
+        "https://artofhumanity.io/",
+        "https://techstorystudios.com/",
+        "https://www.linkedin.com/in/beingishuman/"
+      ],
+      "knowsAbout": [
+        "Narrative strategy", "Brand storytelling", "Consciousness",
+        "Creativity", "Marketing communications", "Technology narratives"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://REPLACE-WITH-YOUR-DOMAIN/#website",
+      "url": "https://REPLACE-WITH-YOUR-DOMAIN/",
+      "name": "Mermaid in a Starship",
+      "publisher": { "@id": "https://REPLACE-WITH-YOUR-DOMAIN/#jessicaann" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
