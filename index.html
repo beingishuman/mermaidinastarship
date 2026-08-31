@@ -6,15 +6,12 @@
   MERMAID IN A STARSHIP — landing page
   ------------------------------------------------------------
   BEFORE YOU DEPLOY: replace REPLACE-WITH-YOUR-DOMAIN with your
-  live URL. It appears in this <head>, in the JSON-LD block at
-  the bottom of <body>, and in robots.txt + sitemap.xml.
-
-  Use ONE canonical host. If the site lives on Netlify or a
-  custom domain, use that — not the github.io address.
+  live URL (head tags + the JSON-LD block at the bottom of body,
+  plus robots.txt and sitemap.xml).
+  Open Graph tags must be ABSOLUTE urls — relative won't work.
 
   Files this page needs beside it:
-    mermaid-hero.jpg, jessica-portrait.jpg,
-    robots.txt, sitemap.xml
+    mermaid-hero.jpg, jessica-portrait.jpg, robots.txt, sitemap.xml
   ============================================================
 -->
 <meta charset="utf-8">
@@ -43,7 +40,7 @@
 <meta name="twitter:image:alt" content="A mermaid at the viewport of a starship.">
 <meta name="theme-color" content="#06070b">
 <link rel="preload" as="image" href="mermaid-hero.jpg" fetchpriority="high">
-<title>Mermaid in a Starship — a new book by Jessica Ann</title>
+<title>Mermaid in a Starship</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Karla:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap">
@@ -239,6 +236,18 @@ h1 em{font-style:italic;font-weight:300;color:var(--gold);}
   .bio img{width:118px;height:130px;}
 }
 
+/* ---------- premise ---------- */
+.premise{padding:clamp(72px,11vw,132px) clamp(24px,6vw,88px);background:var(--brine);border-top:1px solid var(--hair);}
+.premise .column{max-width:58ch;margin:0 auto;}
+.premise .ask{
+  font-family:var(--display);font-weight:300;font-size:clamp(1.55rem,3.3vw,2.35rem);
+  line-height:1.3;margin:0 0 1.35em;color:var(--pearl);text-wrap:balance;
+}
+.premise .ask.last{color:var(--gold);margin:1.5em 0 0;}
+.premise p{font-size:clamp(1.05rem,1.65vw,1.28rem);color:var(--pearl);opacity:.85;margin:0 0 1.35em;line-height:1.72;}
+.premise p.turn{opacity:1;}
+.premise em{font-style:italic;}
+
 /* ---------- join ---------- */
 .join{
   padding:clamp(64px,10vw,120px) clamp(24px,6vw,88px);
@@ -383,6 +392,17 @@ footer nav{display:flex;gap:26px;flex-wrap:wrap;}
   </section>
 
   <div class="rule"></div>
+
+  <section class="premise">
+    <div class="column">
+      <p class="ask">What happens when you're built for one world and find yourself living in another?</p>
+      <p>The mermaid is the part of you that understands through feeling. She knows before she can explain, and she has never been able to prove it.</p>
+      <p>The starship is where she has to live: engineered, optimized, cerebral. A place she can navigate but has never experienced as natural.</p>
+      <p><em>Mermaid in a Starship</em> is a collection of field notes from between them. About loneliness and wonder. Belonging and otherness. The struggle to stay fully alive in a world you weren't designed for.</p>
+      <p class="turn">The mermaid is out of her element&hellip;which may be why she can see it at all.</p>
+      <p class="ask last">How do you live here without giving up your nature?</p>
+    </div>
+  </section>
 
   <section class="bio">
     <div class="bio-inner">
