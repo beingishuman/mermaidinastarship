@@ -314,6 +314,14 @@ footer nav{display:flex;gap:26px;flex-wrap:wrap;}
   .layer{background-position:40% 72%;}
   .readout > span:nth-child(n+3){display:none;}
 }
+
+/* Clear book context within the existing field-notes aesthetic. */
+.book-about{padding:clamp(64px,9vw,108px) clamp(24px,6vw,88px);background:var(--hull);border-top:1px solid var(--hair)}
+.book-about .column{max-width:62ch}
+.book-about .eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--gold);opacity:1;margin-bottom:20px}
+.book-about h2{font-family:var(--display);font-weight:300;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 30px;color:var(--gold)}
+.book-about .column>p:not(.eyebrow){font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.8;margin-bottom:1.4em}
+.book-about .column>p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -401,6 +409,17 @@ footer nav{display:flex;gap:26px;flex-wrap:wrap;}
       <p><em>Mermaid in a Starship</em> is a collection of field notes from between them. About loneliness and wonder. Belonging and otherness. The struggle to stay fully alive in a world you weren't designed for.</p>
       <p class="turn">The mermaid is out of her element&hellip;which may be why she can see it at all.</p>
       <p class="ask last">How do you live here without giving up your nature?</p>
+    </div>
+  </section>
+
+
+  <section class="book-about" aria-labelledby="book-about-title">
+    <div class="column">
+      <p class="eyebrow">about the book</p>
+      <h2 id="book-about-title">a life spent translating yourself.</h2>
+      <p>jessica ann learned to read a room long before she knew how to feel at home in one. she could study its rhythms, find the right words, and become someone other people understood. the harder question was what happened to her own voice in the process.</p>
+      <p>through intimate essays and field notes, <em>mermaid in a starship</em> explores adoption, late-discovered neurodivergence, and the distance between being recognized and being known. jessica follows the questions that surface when a familiar explanation of your life begins to come apart: which stories belong to you? what have you learned to hide? what might your sensitivity be trying to tell you?</p>
+      <p>tender, curious, and occasionally absurd, these pages make room for the parts of being human that resist a tidy explanation. for anyone who has rehearsed a conversation, edited an instinct, or felt homesick somewhere they were supposed to belong, this is an invitation to listen more closely to your own experience—and imagine a life with room for your nature.</p>
     </div>
   </section>
 
